@@ -8,6 +8,8 @@ the candidate pin and cache migration; native acceptance and human Architecture 
 remain pending. Existing codec, identity and compatibility contracts remain in force.
 Added the required ADR review fields and compliance-log row, and corrected CI_CD's
 candidate evidence link after review identified its historical 9.0.4 target.
+Scoped the component inventory to its verified build, named the tested CI head and
+dated the family-pin statement; final-head CI and the 9.0.6 per-object audit remain open.
 
 ## Linux shipping CI runner correction — 2026-11-13 (candidate)
 

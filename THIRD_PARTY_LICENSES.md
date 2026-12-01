@@ -12,7 +12,7 @@ carrying both files with every binary distribution a release requirement.
 
 Copy-and-adapt provenance (ADR-0009): the structure and verification protocol of this
 inventory are adapted from `Anamorph:THIRD_PARTY_LICENSES.md`. The **findings are not
-copied**: every row below was re-verified against this repository's own pinned JUCE tree and
+copied**: the 9.0.5 inventory was re-verified against this repository's own JUCE tree and
 its own build objects, exactly because "an inventory copied from another project is not
 evidence" (`RELEASE_POLICY.md`, constraint C7). The resulting component set still matches the
 sibling's — a result, not an assumption. ADR-0047 restored the shared JUCE 9.0.4 pin. **ADR-0051 preserves convergence at
@@ -30,8 +30,9 @@ Every third-party component below therefore arrives *inside the JUCE source tree
 else is vendored, no package manager is used, and the plugin embeds no typefaces or other
 assets of its own (`src/` contains no `BinaryData` and registers no custom `Typeface`).
 
-The inventory was verified against the pinned tree and a local Release build (2026-08-05),
-not from memory:
+The original inventory was verified against its then-pinned tree and a local Release build
+(2026-08-05), not from memory; the 9.0.5 re-verification is recorded below. The 9.0.6
+candidate still requires the per-object re-verification above:
 
 | Question | How it was answered |
 |---|---|
