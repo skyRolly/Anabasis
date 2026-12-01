@@ -191,3 +191,5 @@ The [JUCE 9.0.5 investigation](../worklogs/2026-11-04-juce-905-review.md) and
 `worklogs/juce905-review/` ledgers are supporting evidence for **Accepted ADR-0051**.
 The owner approved this ADR on 2026-11-04 (“approve ADR / dont merge PR”).
 Main pins 9.0.5 after PR #60; native/Level-5 acceptance is owner-attested, distinct from source-bound automated evidence.
+
+[ADR-0053](architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) is a Proposed developer decision for the JUCE upgrade. It does not supersede the Accepted pin decision without human Architecture Review.

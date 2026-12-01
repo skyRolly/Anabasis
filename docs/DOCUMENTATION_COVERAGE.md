@@ -1,5 +1,12 @@
 # DOCUMENTATION_COVERAGE.md
 
+## JUCE 9.0.6 candidate — 2026-12-01 UTC
+
+Proposed ADR-0053 is registered in ADR_INDEX and classified in the repository map,
+source-of-truth guide and README. BUILD, CI_CD, TESTING and DEPENDENCY_POLICY describe
+the candidate pin and cache migration; native acceptance and human Architecture Review
+remain pending. Existing codec, identity and compatibility contracts remain in force.
+
 ## Linux shipping CI runner correction — 2026-11-13 (candidate)
 
 Register Accepted ADR-0052, its supporting worklog and developer navigation. Reconcile the shipping runner selection in BUILD, CI_CD, TESTING and DEPENDENCY_POLICY with the one-job workflow change. The existing ABI checker, product source, compatibility claims, test gates and release rules remain unchanged. Owner Architecture Review is cleared; the previously tested workflow correction passed, and the final documentation head requires its own CI.

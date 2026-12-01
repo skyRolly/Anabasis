@@ -6,6 +6,9 @@ Directory and file map with per-component responsibilities. Entries marked **[P*
 scaffolded but not yet populated — they land in the phase named
 (`docs/DEVELOPMENT_BRIEF.md` §11).
 
+`docs/architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md` records the
+Proposed JUCE upgrade; human Architecture Review and acceptance remain pending.
+
 ## Top level
 
 ```

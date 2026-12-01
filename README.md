@@ -182,6 +182,7 @@ The full technical documentation lives in **[`docs/`](docs/)**:
 The documentation falls into **four classes**, kept deliberately separate — Developer, User
 (`docs/user/`), Internal/testing, Legal. `worklogs/` sits outside all four: session-local
 investigation records that are never cited as policy. See `docs/SOURCE_OF_TRUTH.md`.
+Proposed [ADR-0053](docs/architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) is developer documentation; it awaits human Architecture Review.
 
 ## Validation gate
 
