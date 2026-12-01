@@ -48,3 +48,24 @@ Do not weaken test expectations, compiler/ABI requirements, or validation to acc
 upgrade. Validation results and outstanding checks are recorded in the PR; passing automation
 does not constitute human review. Roll back by reverting this candidate and resetting both cached
 JUCE fields before rebuilding the previous verified commit.
+
+## Review fields — 2026-12-01 UTC
+
+**Context and problem.** Main uses 9.0.5; the requested 9.0.6 update changes framework
+host and file behavior, so source review and compatibility evidence must precede acceptance.
+
+**Options.** Retain 9.0.5 until the new evidence and review are complete, or adopt the
+immutable 9.0.6 pin with the existing gates. A mutable tag would weaken reproducibility and
+is not proposed. This candidate proposes the second option; the human decision is pending.
+
+**Consequences.** The cache guard requires both stale fields to be reset; explicit local
+comparisons remain available. Windows path and native host behavior require the checks above.
+No parameter, format, latency or state-contract change is authorized by this proposal.
+
+**Related code.** `CMakeLists.txt`, `cmake/VerifyJuceSource.cmake`,
+`tests/juce_cache_tests.py` and `src/PresetManager.cpp`.
+
+**Evidence and confidence.** The [PR](https://github.com/skyRolly/Anabasis/pull/65)
+records tested commit identities, CI, bounded Linux VST3 comparisons and unresolved checks.
+The pin and cache guard are source-verifiable; native DAW compatibility, full component
+re-verification and Level-5 acceptance remain unverified.

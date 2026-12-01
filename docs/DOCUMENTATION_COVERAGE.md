@@ -6,6 +6,8 @@ Proposed ADR-0053 is registered in ADR_INDEX and classified in the repository ma
 source-of-truth guide and README. BUILD, CI_CD, TESTING and DEPENDENCY_POLICY describe
 the candidate pin and cache migration; native acceptance and human Architecture Review
 remain pending. Existing codec, identity and compatibility contracts remain in force.
+Added the required ADR review fields and compliance-log row, and corrected CI_CD's
+candidate evidence link after review identified its historical 9.0.4 target.
 
 ## Linux shipping CI runner correction — 2026-11-13 (candidate)
 

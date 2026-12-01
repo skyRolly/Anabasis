@@ -113,9 +113,8 @@ The candidate pins JUCE **9.0.6** under proposed ADR-0053. The `linux` job runs
 `python3 tests/juce_cache_tests.py` before its ordinary configure step; the test uses a local
 FetchContent stand-in to verify migration from old default caches without network access.
 The existing self-test, pluginval (both modes ×3), platform, sanitizer and realtime gates
-continue to apply. Their current execution results belong to the PR checks; local Linux
-upgrade evidence and remaining manual validation are in
-`worklogs/2026-10-21-juce-904-upgrade.md`.
+continue to apply. Current candidate results and remaining manual validation are recorded in
+[PR #65](https://github.com/skyRolly/Anabasis/pull/65); the 9.0.4 worklog is historical.
 
 | Job | Runner | Builds | pluginval |
 |---|---|---|---|
