@@ -32,6 +32,13 @@ hosts. AAX 2.10 is bundled upstream, but is not a product format. JUCE's SPDX pa
 change the AAX SDK from 2.9 to 2.10; no other package was added or removed in the normalized
 9.0.5/9.0.6 inventory comparison. Licensing and compiled-component checks remain required.
 
+Preset selection restore calls `File::isAbsolutePath` on the stored `userFile` field.
+On Windows, JUCE 9.0.6 no longer treats drive-relative forms such as `C:foo` as absolute;
+the subsequent `getChildFile` path also changes. Normal encoding writes a bare direct-child
+name or a full path, but hand-edited or unusual legacy state can contain such a value.
+Compare restore/selection behavior for those values and valid drive and UNC paths on Windows;
+the source review alone does not establish cross-version equivalence.
+
 ## Required evidence and rollback
 
 The full existing CI matrix, DSP and state suites, old/new engine comparison, pluginval at the
