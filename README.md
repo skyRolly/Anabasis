@@ -38,11 +38,10 @@ headless Linux machine, no IDE.
   suite COUNT, and this line used to imply it did. The count's home is `docs/HANDOVER.md`'s Test
   Status row, re-counted from the suites' own printed output — and `docs/policies/TESTING_POLICY.md`
   for the gate, which is deliberately stated in one place).
-- **Decided and frozen from the first build:** the JUCE pin (**9.0.5** at commit `d60b7a7…`;
-  ADR-0047 records 9.0.1 → 9.0.4; Accepted ADR-0051 records 9.0.4 → 9.0.5)
-  and the
-  plugin identity (**`RTec` / `Anbs` /
-  `tech.rolly.anabasis`**) — both now written into `CMakeLists.txt` as ADR-0008 specifies.
+- **Frozen plugin identity:** **`RTec` / `Anbs` / `tech.rolly.anabasis`**, written into
+  `CMakeLists.txt` as ADR-0008 specifies. The accepted JUCE 9.0.5 pin is recorded in
+  ADR-0051; this branch proposes 9.0.6 at `654bdbc…` under ADR-0053, pending human
+  Architecture Review and acceptance.
 - **Still open** — the JUCE licence tier (OQ-002, blocks distribution not development) and
   **the remaining entries in
   [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md)** — which is the list of record, so this
@@ -71,9 +70,9 @@ headless Linux machine, no IDE.
 ## Requirements
 
 - **CMake ≥ 3.22**, a **C++23** compiler (GCC 13+, Clang 17+, MSVC 19.35+, AppleClang 15+ — ADR-0030), **Ninja** (recommended).
-- **JUCE 9.0.5**, fetched automatically by CMake `FetchContent` and pinned to that tag's
-  **immutable commit SHA** `d60b7a78030661574a615b586d9325ba7a7fa7dd` (ADR-0051).
-  Anamorph's reference checkout pins the same commit. Existing 9.0.0/9.0.1 build caches are
+- **JUCE 9.0.6**, fetched automatically by CMake `FetchContent` and pinned to that tag's
+  **immutable commit SHA** `654bdbc7a9db0dae90849b44abe91f339e9f0768` (proposed ADR-0053).
+  The corresponding Anamorph candidate selects the same commit. Existing 9.0.0/9.0.1/9.0.4/9.0.5 build caches are
   rejected with a reset command; clear both fields before rebuilding:
   `cmake -S . -B build -UANABASIS_JUCE_TAG -UANABASIS_JUCE_VERSION`.
   `docs/policies/DEPENDENCY_POLICY.md` carries the version-lock reasoning, the record of the
@@ -114,11 +113,13 @@ To build without network (JUCE already on disk):
 
 ## Documentation
 
+The 9.0.6 candidate is recorded in [proposed ADR-0053](docs/architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md); human Architecture Review and native/Level-5 acceptance are pending.
+
 Developer decision record: [Accepted ADR-0052](docs/architecture/design-decisions/ADR-0052-linux-shipping-ci-environment.md) documents the measured Linux CI environment correction and owner approval.
 
 The [JUCE 9.0.5 review packet](worklogs/2026-11-04-juce-905-review.md) supports
 [Accepted ADR-0051](docs/architecture/design-decisions/ADR-0051-juce-905-upgrade.md).
-It is investigation evidence outside the authority classes; the configured dependency is 9.0.5 under explicit owner Architecture Review approval; Level-5 listening and native/manual acceptance are now **PASS — owner-attested for 9.0.5**,
+It is investigation evidence outside the authority classes; the historical 9.0.5 dependency had explicit owner Architecture Review approval; Level-5 listening and native/manual acceptance are now **PASS — owner-attested for 9.0.5**,
 recorded 2026-11-04 (Asia/Shanghai). Exact tested payload/environment details were not supplied.
 PR #60 is merged; no release is authorized.
 
@@ -180,6 +181,7 @@ The full technical documentation lives in **[`docs/`](docs/)**:
 The documentation falls into **four classes**, kept deliberately separate — Developer, User
 (`docs/user/`), Internal/testing, Legal. `worklogs/` sits outside all four: session-local
 investigation records that are never cited as policy. See `docs/SOURCE_OF_TRUTH.md`.
+Proposed [ADR-0053](docs/architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) is developer documentation; it awaits human Architecture Review.
 
 ## Validation gate
 

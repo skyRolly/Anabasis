@@ -13,12 +13,13 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "9.0.5"
-TAG = "d60b7a78030661574a615b586d9325ba7a7fa7dd"
+VERSION = "9.0.6"
+TAG = "654bdbc7a9db0dae90849b44abe91f339e9f0768"
 PREVIOUS = {
     "9.0.0": "f8f8864172464b9adf9eba6101e1f784838d1597",
     "9.0.1": "e18f7f506c0b96f2c738a0bcd7fe6467a5005ad8",
     "9.0.4": "3fb5cbc0340758596dac39f7c8de47d562b4896e",
+    "9.0.5": "d60b7a78030661574a615b586d9325ba7a7fa7dd",
 }
 MARKER = "ANABASIS_JUCE_CACHE_PROBE_REACHED"
 
@@ -66,7 +67,7 @@ class JuceCacheTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0, result.stdout)
         self.assertNotIn(MARKER, result.stdout)
         self.assertIn("stale JUCE cache", result.stdout)
-        self.assertIn("this tree pins JUCE 9.0.5", result.stdout)
+        self.assertIn("this tree pins JUCE 9.0.6", result.stdout)
         self.assertIn(
             "-UANABASIS_JUCE_TAG -UANABASIS_JUCE_VERSION",
             " ".join(result.stdout.split()),
@@ -120,6 +121,100 @@ class JuceCacheTests(unittest.TestCase):
     def test_existing_904_cache_is_refused_before_dependency_boundary(self):
         self.seed_cache("9.0.4", PREVIOUS["9.0.4"])
         self.assert_stale(self.configure())
+
+    def test_stale_cache_reset_updates_existing_shallow_fetchcontent_checkout(self):
+        # Redirect the production JUCE URL to a disposable Git remote. Unlike
+        # FETCHCONTENT_SOURCE_DIR_JUCE, this exercises the real clone/update path.
+        remote = self.base / "JUCE remote.git"
+        source = self.base / "JUCE fixture source"
+        source.mkdir()
+        env = os.environ.copy()
+        env["TZ"] = "UTC"
+        env["GIT_CONFIG_GLOBAL"] = str(self.base / "gitconfig")
+        env["GIT_CONFIG_NOSYSTEM"] = "1"
+        env["GIT_TERMINAL_PROMPT"] = "0"
+
+        def git(*args):
+            return subprocess.check_output(["git", *map(str, args)],
+                                           stderr=subprocess.STDOUT,
+                                           text=True, env=env).strip()
+
+        git("init", "--bare", remote)
+        git("--git-dir", remote, "symbolic-ref", "HEAD", "refs/heads/fixture")
+        git("-C", source, "init", "--quiet")
+        (source / "CMakeLists.txt").write_text(
+            'function(juce_add_plugin)\n'
+            '  message(FATAL_ERROR "JUCE_FETCH_FIXTURE_BOUNDARY")\n'
+            'endfunction()\n', encoding="utf-8")
+        git("-C", source, "add", "CMakeLists.txt")
+        git("-C", source, "-c", "user.name=Cache Test", "-c",
+            "user.email=cache-test@example.invalid", "commit", "--quiet", "-m", "old")
+        old_head = git("-C", source, "rev-parse", "HEAD")
+        git("-C", source, "push", remote, "HEAD:refs/heads/fixture")
+        git("config", "--file", env["GIT_CONFIG_GLOBAL"],
+            f"url.{remote.as_uri()}.insteadOf", "https://github.com/juce-framework/JUCE.git")
+
+        def configure_fetched(*args):
+            return subprocess.run(
+                ["cmake", "-S", str(ROOT), "-B", str(self.build), "-G", "Ninja", *args],
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+                timeout=60, check=False, env=env)
+
+        def assert_fetched(result, head):
+            self.assertNotEqual(result.returncode, 0, result.stdout)
+            self.assertIn("verified JUCE source HEAD " + head, result.stdout)
+            self.assertIn("JUCE_FETCH_FIXTURE_BOUNDARY", result.stdout)
+
+        assert_fetched(configure_fetched("-DANABASIS_JUCE_VERSION=fixture-old",
+                                         "-DANABASIS_JUCE_TAG=" + old_head), old_head)
+        checkout = self.build / "_deps" / "juce-src"
+        self.assertEqual(git("-C", checkout, "rev-parse", "HEAD"), old_head)
+        self.assertEqual(git("-C", checkout, "rev-parse", "--is-shallow-repository"), "true")
+        sentinel = checkout / ".git" / "anabasis-update-sentinel"
+        sentinel.write_text("existing checkout", encoding="utf-8")
+
+        (source / "revision.txt").write_text("new revision\n", encoding="utf-8")
+        git("-C", source, "add", "revision.txt")
+        git("-C", source, "-c", "user.name=Cache Test", "-c",
+            "user.email=cache-test@example.invalid", "commit", "--quiet", "-m", "new")
+        new_head = git("-C", source, "rev-parse", "HEAD")
+        git("-C", source, "push", remote, "HEAD:refs/heads/fixture")
+
+        def checkout_has_new_commit():
+            return subprocess.run(
+                ["git", "-C", str(checkout), "cat-file", "-e", new_head + "^{commit}"],
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                check=False, env=env).returncode == 0
+
+        self.assertFalse(checkout_has_new_commit())
+
+        # Recreate the old default cache fields while retaining the checkout.
+        cache_path = self.build / "CMakeCache.txt"
+        cache = cache_path.read_text(encoding="utf-8")
+        for before, after in (("ANABASIS_JUCE_VERSION:STRING=fixture-old",
+                               "ANABASIS_JUCE_VERSION:STRING=9.0.5"),
+                              ("ANABASIS_JUCE_TAG:STRING=" + old_head,
+                               "ANABASIS_JUCE_TAG:STRING=" + PREVIOUS["9.0.5"])):
+            self.assertIn(before, cache)
+            cache = cache.replace(before, after, 1)
+        cache_path.write_text(cache, encoding="utf-8")
+        stale = configure_fetched()
+        self.assertNotEqual(stale.returncode, 0, stale.stdout)
+        self.assertIn("stale JUCE cache", stale.stdout)
+        self.assertEqual(git("-C", checkout, "rev-parse", "HEAD"), old_head)
+        self.assertFalse(checkout_has_new_commit())
+        self.assertEqual(sentinel.read_text(encoding="utf-8"), "existing checkout")
+
+        # Fixture commits cannot use the official hashes; the default pin is
+        # asserted separately by the stand-in tests above.
+        result = configure_fetched("-UANABASIS_JUCE_TAG", "-UANABASIS_JUCE_VERSION",
+                                   "-DANABASIS_JUCE_VERSION=fixture-new",
+                                   "-DANABASIS_JUCE_TAG=" + new_head)
+        assert_fetched(result, new_head)
+        self.assertEqual(git("-C", checkout, "rev-parse", "HEAD"), new_head)
+        self.assertTrue(checkout_has_new_commit())
+        self.assertEqual(git("-C", checkout, "rev-parse", "--is-shallow-repository"), "true")
+        self.assertEqual(sentinel.read_text(encoding="utf-8"), "existing checkout")
 
 
     def source_checkout(self):
