@@ -38,13 +38,17 @@ exploits or unrelated fuzz campaigns are part of these checks.
 
 ## JUCE cache migration regression (ADR-0047, extended by ADR-0051)
 
-Run the 26 cache/source-provenance tests with `python3 tests/juce_cache_tests.py`; CMake, Ninja,
+Run the 27 cache/source-provenance tests with `python3 tests/juce_cache_tests.py`; CMake, Ninja,
 Git and a C/C++ compiler are required.
-The test configures the real top-level build with a local dependency stand-in and stops at
-that boundary: no JUCE download or compilation. It verifies fresh/repeated 9.0.6 selection,
-rejection of the 9.0.0/9.0.1/9.0.4 default pins (including mixed or partially reset fields), successful
-two-field reset, retained custom overrides and an intentional older local checkout. It also
-uses paths containing spaces. The `linux` CI job runs it before normal configuration.
+The tests configure the real top-level build with local fixtures and stop at the dependency
+boundary: no JUCE download or compilation. They verify fresh/repeated 9.0.6 selection,
+rejection of the 9.0.0/9.0.1/9.0.4/9.0.5 default pins (including mixed or partially reset fields), successful
+two-field reset, retained custom overrides and an intentional older local checkout. They also
+use paths containing spaces. One local Git remote exercises `FetchContent` itself: it creates
+a shallow checkout, rejects stale 9.0.5 cache fields without updating it, then resets both fields
+and verifies that the same checkout updates to a new fixture commit. That fixture uses custom
+SHAs; it does not verify availability of the official JUCE commits. The `linux` CI job runs the
+suite before normal configuration.
 
 
 ## Realtime enforcement (0.2.0, ADR-0029)

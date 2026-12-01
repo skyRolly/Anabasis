@@ -10,6 +10,9 @@ Added the required ADR review fields and compliance-log row, and corrected CI_CD
 candidate evidence link after review identified its historical 9.0.4 target.
 Scoped the component inventory to its verified build, named the tested CI head and
 dated the family-pin statement; final-head CI and the 9.0.6 per-object audit remain open.
+The README now distinguishes the frozen identity from the Proposed JUCE pin. The cache
+regression includes an in-place shallow FetchContent update with a local Git fixture;
+TESTING and CI_CD state its scope. No DSP invariant or DSP test changed.
 
 ## Linux shipping CI runner correction — 2026-11-13 (candidate)
 

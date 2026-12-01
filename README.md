@@ -38,11 +38,10 @@ headless Linux machine, no IDE.
   suite COUNT, and this line used to imply it did. The count's home is `docs/HANDOVER.md`'s Test
   Status row, re-counted from the suites' own printed output — and `docs/policies/TESTING_POLICY.md`
   for the gate, which is deliberately stated in one place).
-- **Decided and frozen from the first build:** the JUCE pin (**9.0.6** at commit `654bdbc…`;
-  ADR-0047 records 9.0.1 → 9.0.4; Accepted ADR-0051 records 9.0.4 → 9.0.5)
-  and the
-  plugin identity (**`RTec` / `Anbs` /
-  `tech.rolly.anabasis`**) — both now written into `CMakeLists.txt` as ADR-0008 specifies.
+- **Frozen plugin identity:** **`RTec` / `Anbs` / `tech.rolly.anabasis`**, written into
+  `CMakeLists.txt` as ADR-0008 specifies. The accepted JUCE 9.0.5 pin is recorded in
+  ADR-0051; this branch proposes 9.0.6 at `654bdbc…` under ADR-0053, pending human
+  Architecture Review and acceptance.
 - **Still open** — the JUCE licence tier (OQ-002, blocks distribution not development) and
   **the remaining entries in
   [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md)** — which is the list of record, so this

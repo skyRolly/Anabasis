@@ -110,8 +110,8 @@ future `release.yml` can reuse the whole matrix with identical gates — tag pus
 ## Build matrix
 
 The candidate pins JUCE **9.0.6** under proposed ADR-0053. The `linux` job runs
-`python3 tests/juce_cache_tests.py` before its ordinary configure step; the test uses a local
-FetchContent stand-in to verify migration from old default caches without network access.
+`python3 tests/juce_cache_tests.py` before its ordinary configure step; local stand-ins and a
+shallow Git fixture verify cache migration and FetchContent update behavior without network access.
 The existing self-test, pluginval (both modes ×3), platform, sanitizer and realtime gates
 continue to apply. Current candidate results and remaining manual validation are recorded in
 [PR #65](https://github.com/skyRolly/Anabasis/pull/65); the 9.0.4 worklog is historical.
