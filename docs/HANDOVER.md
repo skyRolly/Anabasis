@@ -1,5 +1,7 @@
 # HANDOVER.md
 
+**JUCE 9.0.6 candidate:** [proposed ADR-0053](architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) awaits human Architecture Review and new native/Level-5 acceptance. Dated 9.0.5 results below apply only to 9.0.5.
+
 JUCE 9.0.5 is integrated on main by PR #60 (`4c305a44ecd0e4a1edf109c6b4ab85af814d081a`) under owner-Accepted ADR-0051.
 Product version and existing release assets are unchanged. The [upgrade worklog](../worklogs/2026-11-04-juce-905-review.md)
 records source-bound automated evidence and the new **PASS — owner-attested** Level-5/native/manual
@@ -1553,7 +1555,7 @@ plus `workflow_dispatch`).
 
 | Dependency | Pin | Version-lock reason |
 |---|---|---|
-| **JUCE** | **9.0.5** — immutable commit `d60b7a78030661574a615b586d9325ba7a7fa7dd` (ADR-0051), matching the independently integrated Anamorph main branch | Framework for DSP, parameters/state, GUI and plugin wrappers. Previous default caches are rejected before fetching; all six consumers explicitly exclude unused MP3/Opus/WebP codecs. Upgrade audit, runtime evidence and remaining platform/manual checks: `worklogs/2026-11-04-juce-905-review.md`; Level-5/native manual acceptance is **PASS — newly owner-attested for 9.0.5**, recorded 2026-11-04 Asia/Shanghai; exact tested payload/environment binding is not supplied; PR #60 has merged; no release is authorized. Historical 9.0.4 evidence remains in `worklogs/2026-10-21-juce-904-upgrade.md`. A bump remains a Build System change (ADR + Review). |
+| **JUCE** | **9.0.6** — immutable commit `654bdbc7a9db0dae90849b44abe91f339e9f0768` (proposed ADR-0053) | Candidate only; Architecture Review, platform validation and Level-5 acceptance are pending. Historical 9.0.5 evidence does not approve this version. |
 | **C++ standard** | **C++23**, hard-set in CMake; separate canary retired | ADR-0030 supersedes the original C++20/canary baseline. Library features retain the feature-test/first-party-abstraction rule. |
 | **pluginval** | Exact ordinary release and content lock in `scripts/pluginval-release.json` | Both wrappers use the shared standard-library preparer with archive/full-tree verification and same-invocation digest liveness. Upgrade/recovery and distinct source-built KI-028 provenance: `DEPENDENCY_POLICY.md`, `TESTING.md`. |
 | Linux system libs | distro (`scripts/setup-linux.sh`) | ALSA/JACK/X11/FreeType/GTK/mesa/**EGL**/xvfb for headless build + validation. |

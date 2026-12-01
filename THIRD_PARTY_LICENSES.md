@@ -19,6 +19,9 @@ sibling's — a result, not an assumption. ADR-0047 restored the shared JUCE 9.0
 JUCE 9.0.5** with the independently approved read-only Anamorph reference. Anabasis explicitly disables the newly enabled MP3, Opus and
 WebP codecs on every plugin/test/tool consumer, preserving its previous compiled component set.
 
+**9.0.6 candidate:** the SPDX inventory changes the bundled AAX SDK version from 2.9 to
+2.10; compiled-component and licence re-verification for this candidate remain required.
+
 ## How this inventory was produced
 
 Anabasis has exactly one declared dependency: **JUCE**, fetched by CMake `FetchContent` and
@@ -41,7 +44,7 @@ To re-verify after a JUCE bump, repeat exactly that: read the new `LICENSE.md` a
 the symbol probes against a fresh Release build's object files. See
 [`docs/policies/DEPENDENCY_POLICY.md`](docs/policies/DEPENDENCY_POLICY.md).
 
-Pinned version: **JUCE 9.0.5**, commit `d60b7a78030661574a615b586d9325ba7a7fa7dd`. Paths below
+Pinned version: **JUCE 9.0.6**, commit `654bdbc7a9db0dae90849b44abe91f339e9f0768`. Paths below
 are relative to that checkout (`build/_deps/juce-src/` in a local build) unless stated otherwise.
 
 **9.0.4 re-verification (ADR-0047):** the SPDX inventory adds Opus/libwebp, which are excluded
@@ -175,7 +178,7 @@ zlib and libpng ask for acknowledgement but explicitly do *not* require it; it i
 
 ## 3. Steinberg VST 3 — separate review required
 
-The VST 3 SDK **source code** bundled with JUCE 9.0.5 is under the **MIT licence**
+The VST 3 SDK **source code** bundled with JUCE 9.0.6 is under the **MIT licence**
 (`.../VST3_SDK/LICENSE.txt`, "Copyright (c) 2025, Steinberg Media Technologies GmbH").
 
 The MIT grant covers the code. It does **not** cover the "VST" name and logo, or the terms on

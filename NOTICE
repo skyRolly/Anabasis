@@ -22,7 +22,7 @@ Framework
 --------------------------------------------------------------------------
 
 Anabasis is built with the JUCE framework (Raw Material Software Limited),
-pinned to JUCE 9.0.5 (commit d60b7a78030661574a615b586d9325ba7a7fa7dd).
+pinned to JUCE 9.0.6 (commit 654bdbc7a9db0dae90849b44abe91f339e9f0768).
 The JUCE Framework modules are dual-licensed under the AGPLv3 and the
 commercial JUCE 9 licence. Anabasis is a closed-source commercial product,
 which cannot satisfy the AGPLv3 arm; obtaining the commercial JUCE licence

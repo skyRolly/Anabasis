@@ -1,5 +1,7 @@
 # COMPATIBILITY_MATRIX.md
 
+**JUCE 9.0.6 candidate:** [proposed ADR-0053](design-decisions/ADR-0053-juce-9.0.6-upgrade.md) awaits human Architecture Review and new native/Level-5 acceptance. Dated 9.0.5 results below apply only to 9.0.5.
+
 **JUCE 9.0.5 human acceptance: PASS — owner-attested**, recorded 2026-11-04
 (Asia/Shanghai). Level-5 listening and native/manual acceptance are complete for this upgrade;
 this is separate from the historical 9.0.4 approval. Architecture Review remains Accepted.
@@ -119,7 +121,7 @@ depth for the audition. Results, when they exist, belong in this table with per-
 
 | Dependency | Pin | Status | Evidence |
 |---|---|---|---|
-| JUCE | **9.0.5** — immutable commit `d60b7a78030661574a615b586d9325ba7a7fa7dd` (FetchContent + `GIT_SHALLOW`); the read-only Anamorph reference pins the same commit | **Verified for the pin** | `CMakeLists.txt` (`ANABASIS_JUCE_TAG`); ADR-0051 and its verification limits; ADR-0008/OQ-001 for the original pin |
+| JUCE | **9.0.6** — immutable commit `654bdbc7a9db0dae90849b44abe91f339e9f0768` (FetchContent + `GIT_SHALLOW`) | **Candidate; validation and human review pending** | `CMakeLists.txt`; proposed ADR-0053 |
 | C++ standard | **C++23** baseline; the cache seam and the separate canary were removed by ADR-0030 | **Verified** | `CMakeLists.txt` (`CMAKE_CXX_STANDARD 23`); ADR-0030 |
 | pluginval | Exact ordinary release/content lock, verified archive and full extracted tree | **Verified** | `scripts/pluginval-release.json`; `scripts/acquire-pluginval.py`; independent source-built KI-028 provenance in `DEPENDENCY_POLICY.md` |
 

@@ -1,9 +1,11 @@
+**9.0.6 candidate:** default pin `654bdbc7a9db0dae90849b44abe91f339e9f0768`; human Architecture Review and native acceptance remain pending ([proposed ADR-0053](../architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md)). Reset both cached JUCE fields when upgrading.
+
 # BUILD.md
 
 The shipping Linux CI workflow uses `ubuntu-24.04` with the existing pinned Clang/lld, preserving the measured ABI ceilings (GLIBC 2.38, GLIBCXX 3.4.31, CXXABI 1.3.9). See [Accepted ADR-0052](../architecture/design-decisions/ADR-0052-linux-shipping-ci-environment.md) for the measured rollout failure and owner Architecture Review approval. Local builds and nonshipping CI runner labels are unchanged.
 
 JUCE 9.0.5 is under [Accepted ADR-0051](../architecture/design-decisions/ADR-0051-juce-905-upgrade.md).
-Defaults pin the exact 9.0.5 commit. The [review packet](../../worklogs/2026-11-04-juce-905-review.md)
+The prior 9.0.5 pin was approved for that version. The [review packet](../../worklogs/2026-11-04-juce-905-review.md)
 records acquisition, comparisons and remaining validation; owner approval is recorded in the ADR.
 
 How to configure and build Anabasis. Headless, command-line only (CMake + JUCE; no IDE/Projucer).
@@ -39,12 +41,12 @@ How to configure and build Anabasis. Headless, command-line only (CMake + JUCE; 
   ([ADR-0033](../architecture/design-decisions/ADR-0033-lto-validation-lane.md)), which is where "the
   tree still compiles under the other major toolchain" is checked. A local GCC build needs none of
   this — any g++ that supports C++23 will do; the pin is about what CI's compatibility claim means.
-- **JUCE 9.0.5** is fetched automatically (CMake `FetchContent`, pinned to that tag's **immutable
-  commit SHA** `d60b7a78030661574a615b586d9325ba7a7fa7dd`) — or pointed at a local checkout.
+- **JUCE 9.0.6** is fetched automatically (CMake `FetchContent`, pinned to that tag's **immutable
+  commit SHA** `654bdbc7a9db0dae90849b44abe91f339e9f0768`) — or pointed at a local checkout.
   **ADR-0047** upgrades this repository from 9.0.1 and restores the same pin as Anamorph. See
   `docs/policies/DEPENDENCY_POLICY.md` for the version-lock reasoning.
   `set(... CACHE ...)` never overwrites an existing pin. Configuration now refuses either
-  cached field from the previous 9.0.0/9.0.1 defaults before fetching. Delete the build directory,
+  cached field from the previous 9.0.0/9.0.1/9.0.4/9.0.5 defaults before fetching. Delete the build directory,
   or reset **both** fields and rebuild:
   `cmake -S . -B build -UANABASIS_JUCE_TAG -UANABASIS_JUCE_VERSION`.
   Custom revisions remain supported; `ANABASIS_JUCE_PATH` bypasses the stale-cache guard for
@@ -123,7 +125,7 @@ scripts/build.sh            # scripts/build.sh [Release|Debug]
 | `ANABASIS_BUILD_TESTS` | ON | Build the `AnabasisTests` + `AnabasisStateTests` console apps |
 | `ANABASIS_BUILD_STANDALONE` | ON | Add the Standalone target (debugging convenience) |
 | `ANABASIS_JUCE_PATH` | "" | Use a local JUCE checkout instead of fetching |
-| `ANABASIS_JUCE_TAG` | `d60b7a7…` (= tag 9.0.5) | JUCE git rev to fetch when no local path is given; `ANABASIS_JUCE_VERSION` (`9.0.5`) carries the human-readable version. Reset both fields when migrating an old build cache |
+| `ANABASIS_JUCE_TAG` | `654bdbc…` (= tag 9.0.6) | JUCE git rev to fetch when no local path is given; `ANABASIS_JUCE_VERSION` (`9.0.6`) carries the human-readable version. Reset both fields when migrating an old build cache |
 | `ANABASIS_BUILD_NUMBER` | 0 | CI build/dev number shown in the About box (`-DANABASIS_BUILD_NUMBER=${{ github.run_number }}`) |
 
 Offline build (no network) with a local JUCE:
@@ -215,7 +217,7 @@ error, and normal fetched sources cannot silently use the archive exception.
 The stale-cache checks still apply: reset both `ANABASIS_JUCE_TAG` and
 `ANABASIS_JUCE_VERSION` when upgrading an existing build. The separate
 `-DANABASIS_JUCE_PATH=/path/to/JUCE` escape hatch retains its intentional local-comparison
-behavior. Release/CI evidence for the default 9.0.5 pin must use a verifiable Git checkout.
+behavior. Release/CI evidence for the default 9.0.6 pin must use a verifiable Git checkout.
 Verification follows JUCE's configuration; it is not a gate on executing untrusted CMake code.
 
 

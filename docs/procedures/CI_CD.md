@@ -1,5 +1,7 @@
 # CI_CD.md
 
+**JUCE 9.0.6 candidate:** [proposed ADR-0053](../architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) awaits human Architecture Review and new native/Level-5 acceptance. Dated 9.0.5 results below apply only to 9.0.5.
+
 ## Linux shipping runner rollout correction (candidate, 2026-11-13)
 
 [Accepted ADR-0052](../architecture/design-decisions/ADR-0052-linux-shipping-ci-environment.md) selects `ubuntu-24.04` for the shipping `linux` job only, after Ubuntu 26.04 caused both actual shipping formats to require GLIBC 2.43 instead of the declared 2.38. The [investigation](../../worklogs/2026-11-13-linux-ci-abi-rollout.md) records the original passing and failing runs and the corrected workflow's verified success. Clang/lld 22, GCC, JUCE, ABI ceilings, packaging, pluginval, and all other jobs remain unchanged. Owner Architecture Review is cleared. The initial corrected workflow passed the complete hosted gates; final documentation-head CI remains required.
@@ -107,7 +109,7 @@ future `release.yml` can reuse the whole matrix with identical gates — tag pus
 
 ## Build matrix
 
-JUCE is pinned to **9.0.5** by ADR-0051. The `linux` job runs
+The candidate pins JUCE **9.0.6** under proposed ADR-0053. The `linux` job runs
 `python3 tests/juce_cache_tests.py` before its ordinary configure step; the test uses a local
 FetchContent stand-in to verify migration from old default caches without network access.
 The existing self-test, pluginval (both modes ×3), platform, sanitizer and realtime gates
