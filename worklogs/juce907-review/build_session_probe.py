@@ -19,7 +19,7 @@ commands = subprocess.check_output(['ninja', '-C', str(build), '-t', 'commands',
 source = next(c for c in commands if ' -c ' + str(repo / 'tests/state_tests.cpp') in c)
 args = shlex.split(source)
 args[args.index('-o') + 1] = str(output) + '.o'
-args[args.index('-c') + 1] = str(Path(__file__).with_name('session_probe.cpp'))
+args[args.index('-c') + 1] = str(Path(__file__).resolve().with_name('session_probe.cpp'))
 if '-MF' in args:
     args[args.index('-MF') + 1] = str(output) + '.d'
 subprocess.run(args, cwd=build, check=True)
