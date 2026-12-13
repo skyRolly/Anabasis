@@ -57,3 +57,13 @@ hosts, PDC, callback performance and Level-5 acceptance remain open until
 executed. No release or merge is authorized by this worklog. Historical
 ADR-0053 remains Proposed with its recorded review boundary; this worklog does
 not invent an earlier approval for the integrated 9.0.6 pin.
+
+## Native Intel setup correction
+
+On 2026-12-13 UTC, exact-head push run 49133424563 attempt 1 cancelled native
+Intel job 151141849960 at its 60-minute limit while Homebrew built dependencies
+for the optional ccache installation. The job did not reach project compilation
+or tests. The Intel job now uses a working preinstalled ccache or compiles
+directly, matching its existing optional-cache contract; its native architecture
+assertion, build, tests, pluginval gates and timeout remain unchanged. A retry
+of the earlier head is historical evidence, not validation of this correction.
