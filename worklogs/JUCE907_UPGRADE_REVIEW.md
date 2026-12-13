@@ -19,12 +19,15 @@ changes include AudioBlock per-channel allocation alignment, AudioBuffer
 allocation overflow handling, VST3 state-stream and host validation, AU state
 validation and non-parameter state notifications, Windows DPI and vblank
 lifetime handling, graphics, file paths and format readers. APVTS and the
-Linkwitz-Riley filter source files are unchanged across these commits. This
+Linkwitz-Riley filter source files are unchanged across these commits. APVTS
+`ParameterAdapter::parameterValueChanged` still assigns its `std::atomic<float>`
+`unnormalisedValue` using the default sequentially consistent store. This
 source evidence does not establish bit-identical audio or host compatibility.
 The source SPDX inventory has 63 package records at each pin; package name,
 version, licence and download tuples match after normalizing JUCE's own version.
-The VST3 SDK tree is unchanged. Ogg's licence copyright line changes upstream.
-Per-object compiled-component and platform attribution checks remain required.
+The VST3 SDK tree is unchanged. Ogg's licence copyright line changes upstream;
+`NOTICE` now retains the distinct Ogg and Vorbis copyright lines. Per-object
+compiled-component and platform attribution checks remain required.
 
 JUCE's LookAndFeel V2 and V4 CallOutBox background code no longer explicitly
 disables the cached image backup. The dependency-policy internal-source
@@ -37,6 +40,11 @@ Local preliminary checks on 2026-12-13 UTC: the cache migration suite passed
 27 tests. A first 9.0.6 baseline build was killed during a large Clang test
 translation unit while concurrent builds exhausted the container memory limit;
 that is a resource failure, not a 9.0.7 result. It must be retried serially.
+
+The old/new `AnabasisEngineRepro` binaries built with Clang 22.1.8 on
+Linux and their two printed channel-RMS cases matched to nine decimal places
+(output SHA-256 `af106bb522789a8b38fd30753cbd5d0c6c66f22f1c1bed6b44b8f938a2395bff`).
+This is a bounded decimal comparison, not an audio bit-identity proof.
 
 The complete candidate validation record, exact source identity, commands and
 results must be updated before review. CI, pluginval on all platforms, named
