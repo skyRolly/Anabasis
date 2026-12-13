@@ -1,4 +1,4 @@
-**9.0.6 candidate:** default pin `654bdbc7a9db0dae90849b44abe91f339e9f0768`; human Architecture Review and native acceptance remain pending ([proposed ADR-0053](../architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md)). Reset both cached JUCE fields when upgrading.
+**9.0.7 candidate:** default pin `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a`; implementation was owner-approved under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Validation, native acceptance and merge/release approval remain separate. Reset both cached JUCE fields when upgrading.
 
 # BUILD.md
 
@@ -41,8 +41,8 @@ How to configure and build Anabasis. Headless, command-line only (CMake + JUCE; 
   ([ADR-0033](../architecture/design-decisions/ADR-0033-lto-validation-lane.md)), which is where "the
   tree still compiles under the other major toolchain" is checked. A local GCC build needs none of
   this — any g++ that supports C++23 will do; the pin is about what CI's compatibility claim means.
-- **JUCE 9.0.6** is fetched automatically (CMake `FetchContent`, pinned to that tag's **immutable
-  commit SHA** `654bdbc7a9db0dae90849b44abe91f339e9f0768`) — or pointed at a local checkout.
+- **JUCE 9.0.7** is fetched automatically (CMake `FetchContent`, pinned to that tag's **immutable
+  commit SHA** `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a`) — or pointed at a local checkout.
   **ADR-0047** upgrades this repository from 9.0.1 and restores the same pin as Anamorph. See
   `docs/policies/DEPENDENCY_POLICY.md` for the version-lock reasoning.
   `set(... CACHE ...)` never overwrites an existing pin. Configuration now refuses either
@@ -125,7 +125,7 @@ scripts/build.sh            # scripts/build.sh [Release|Debug]
 | `ANABASIS_BUILD_TESTS` | ON | Build the `AnabasisTests` + `AnabasisStateTests` console apps |
 | `ANABASIS_BUILD_STANDALONE` | ON | Add the Standalone target (debugging convenience) |
 | `ANABASIS_JUCE_PATH` | "" | Use a local JUCE checkout instead of fetching |
-| `ANABASIS_JUCE_TAG` | `654bdbc…` (= tag 9.0.6) | JUCE git rev to fetch when no local path is given; `ANABASIS_JUCE_VERSION` (`9.0.6`) carries the human-readable version. Reset both fields when migrating an old build cache |
+| `ANABASIS_JUCE_TAG` | `ae9ad0d…` (= tag 9.0.7) | JUCE git rev to fetch when no local path is given; `ANABASIS_JUCE_VERSION` (`9.0.7`) carries the human-readable version. Reset both fields when migrating an old build cache |
 | `ANABASIS_BUILD_NUMBER` | 0 | CI build/dev number shown in the About box (`-DANABASIS_BUILD_NUMBER=${{ github.run_number }}`) |
 
 Offline build (no network) with a local JUCE:
@@ -217,7 +217,7 @@ error, and normal fetched sources cannot silently use the archive exception.
 The stale-cache checks still apply: reset both `ANABASIS_JUCE_TAG` and
 `ANABASIS_JUCE_VERSION` when upgrading an existing build. The separate
 `-DANABASIS_JUCE_PATH=/path/to/JUCE` escape hatch retains its intentional local-comparison
-behavior. Release/CI evidence for the default 9.0.6 pin must use a verifiable Git checkout.
+behavior. Release/CI evidence for the default 9.0.7 pin must use a verifiable Git checkout.
 Verification follows JUCE's configuration; it is not a gate on executing untrusted CMake code.
 
 

@@ -1,6 +1,6 @@
 # CI_CD.md
 
-**JUCE 9.0.6 candidate:** [proposed ADR-0053](../architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) awaits human Architecture Review and new native/Level-5 acceptance. Dated 9.0.5 results below apply only to 9.0.5.
+**JUCE 9.0.7 candidate:** implementation is owner-approved under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Compatibility and native/Level-5 acceptance remain separate; earlier results retain their original version scope.
 
 ## Linux shipping runner rollout correction (candidate, 2026-11-13)
 
@@ -109,7 +109,7 @@ future `release.yml` can reuse the whole matrix with identical gates — tag pus
 
 ## Build matrix
 
-The candidate pins JUCE **9.0.6** under proposed ADR-0053. The `linux` job runs
+The candidate pins JUCE **9.0.7** under ADR-0054. The `linux` job runs
 `python3 tests/juce_cache_tests.py` before its ordinary configure step; local stand-ins and a
 shallow Git fixture verify cache migration and FetchContent update behavior without network access.
 The existing self-test, pluginval (both modes ×3), platform, sanitizer and realtime gates

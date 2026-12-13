@@ -1,6 +1,6 @@
 # HANDOVER.md
 
-**JUCE 9.0.6 candidate:** [proposed ADR-0053](architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) awaits human Architecture Review and new native/Level-5 acceptance. Dated 9.0.5 results below apply only to 9.0.5.
+**JUCE 9.0.7 candidate:** the owner approved implementation under [ADR-0054](architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Native/Level-5 validation and merge/release approval remain separate. Historical ADR-0053 retains its recorded status.
 
 JUCE 9.0.5 is integrated on main by PR #60 (`4c305a44ecd0e4a1edf109c6b4ab85af814d081a`) under owner-Accepted ADR-0051.
 Product version and existing release assets are unchanged. The [upgrade worklog](../worklogs/2026-11-04-juce-905-review.md)

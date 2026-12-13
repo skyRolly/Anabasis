@@ -1,6 +1,6 @@
 # TESTING.md
 
-**JUCE 9.0.6 candidate:** [proposed ADR-0053](../architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) awaits human Architecture Review and new native/Level-5 acceptance. Dated 9.0.5 results below apply only to 9.0.5.
+**JUCE 9.0.7 candidate:** implementation is owner-approved under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Compatibility and native/Level-5 acceptance remain separate; earlier results retain their original version scope.
 
 Linux shipping CI: [Accepted ADR-0052](../architecture/design-decisions/ADR-0052-linux-shipping-ci-environment.md) restores the previously passing Ubuntu 24.04 runner family for `linux`. Both stripped shipping formats must pass the unchanged ABI checker; both self-test suites, reproduction/probe gates, pluginval in both modes ×3, staging and warning gates must execute normally. The other Linux jobs retain their existing runner labels. The initial corrected workflow passed these gates; the final documentation head requires its own CI.
 
@@ -41,8 +41,8 @@ exploits or unrelated fuzz campaigns are part of these checks.
 Run the 27 cache/source-provenance tests with `python3 tests/juce_cache_tests.py`; CMake, Ninja,
 Git and a C/C++ compiler are required.
 The tests configure the real top-level build with local fixtures and stop at the dependency
-boundary: no JUCE download or compilation. They verify fresh/repeated 9.0.6 selection,
-rejection of the 9.0.0/9.0.1/9.0.4/9.0.5 default pins (including mixed or partially reset fields), successful
+boundary: no JUCE download or compilation. They verify fresh/repeated 9.0.7 selection,
+rejection of the 9.0.0/9.0.1/9.0.4/9.0.5/9.0.6 default pins (including mixed or partially reset fields), successful
 two-field reset, retained custom overrides and an intentional older local checkout. They also
 use paths containing spaces. One local Git remote exercises `FetchContent` itself: it creates
 a shallow checkout, rejects stale 9.0.5 cache fields without updating it, then resets both fields
