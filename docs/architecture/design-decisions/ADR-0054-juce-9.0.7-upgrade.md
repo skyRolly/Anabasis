@@ -50,5 +50,6 @@ Ogg's copyright line changes. Source inspection is not proof of bit-identical
 DSP, state compatibility, realtime behavior or native host operation.
 
 Build, old/new comparison and acceptance results are recorded in
-`worklogs/JUCE907_UPGRADE_REVIEW.md`. Full platform CI, configured pluginval
-runs, named-host compatibility and Level-5 acceptance remain required.
+`worklogs/JUCE907_UPGRADE_REVIEW.md`. Full platform CI and configured
+pluginval runs passed on the recorded tested head; changed heads require their
+own checks. Named-host compatibility and Level-5 acceptance remain required.

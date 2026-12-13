@@ -114,7 +114,8 @@ The candidate pins JUCE **9.0.7** under ADR-0054. The `linux` job runs
 shallow Git fixture verify cache migration and FetchContent update behavior without network access.
 The existing self-test, pluginval (both modes ×3), platform, sanitizer and realtime gates
 continue to apply. Current candidate results and remaining manual validation are recorded in
-[PR #65](https://github.com/skyRolly/Anabasis/pull/65); the 9.0.4 worklog is historical.
+[the JUCE 9.0.7 worklog](../../worklogs/JUCE907_UPGRADE_REVIEW.md); the 9.0.4 worklog
+and [PR #65](https://github.com/skyRolly/Anabasis/pull/65) record earlier pins.
 
 | Job | Runner | Builds | pluginval |
 |---|---|---|---|

@@ -1,5 +1,14 @@
 # DOCUMENTATION_COVERAGE.md
 
+## JUCE 9.0.7 candidate - 2026-12-13 UTC
+
+ADR-0054 and the JUCE upgrade worklog record the immutable pin, upstream
+audit, completed comparison evidence and remaining acceptance. BUILD, CI_CD,
+TESTING and DEPENDENCY_POLICY describe the candidate and cache migration;
+the licence inventory and NOTICE cover the affected dependency records. The
+owner approved implementation scope; merge, release, named-host and Level-5
+acceptance remain separate. The 9.0.6 audit below remains historical.
+
 ## JUCE 9.0.6 candidate — 2026-12-01 UTC
 
 Proposed ADR-0053 is registered in ADR_INDEX and classified in the repository map,
