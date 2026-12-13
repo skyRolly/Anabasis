@@ -39,7 +39,9 @@ rechecked against the new source. Anabasis adds no native JUCE overlay here.
 Local preliminary checks on 2026-12-13 UTC: the cache migration suite passed
 27 tests. A first 9.0.6 baseline build was killed during a large Clang test
 translation unit while concurrent builds exhausted the container memory limit;
-that is a resource failure, not a 9.0.7 result. It must be retried serially.
+that is a resource failure, not a 9.0.7 result. A serial retry passed that
+compilation and the baseline DSP suite passed 795 checks. The State build and
+candidate comparisons were still running when this record was written.
 
 The old/new `AnabasisEngineRepro` binaries built with Clang 22.1.8 on
 Linux and their two printed channel-RMS cases matched to nine decimal places

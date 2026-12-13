@@ -2,9 +2,9 @@
 
 **Candidate 9.0.7:** this branch selects `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a`. The owner approved implementation on 2026-12-13 UTC under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Validation and native/Level-5 acceptance remain separate; merge and release are not authorized.
 
-**Candidate 9.0.6:** this branch pins `654bdbc7a9db0dae90849b44abe91f339e9f0768`; human Architecture Review and native/Level-5 acceptance are pending under [proposed ADR-0053](../architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md). Historical 9.0.5 approvals apply only to that version.
+**Historical 9.0.6 integration:** the previous main pinned `654bdbc7a9db0dae90849b44abe91f339e9f0768`; [ADR-0053](../architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) retains its recorded review status and native/Level-5 boundary. Historical 9.0.5 approvals apply only to that version.
 
-**Integration — 2026-11-04:** owner-authorized [PR #60](https://github.com/skyRolly/Anabasis/pull/60) merged as `4c305a44ecd0e4a1edf109c6b4ab85af814d081a`; its tree equals approved head `6c71646febb2828be5e6aa8265911fd8b1b6fc50`. ADR-0051 remains **Accepted**. `main` pins JUCE **9.0.5** at `d60b7a78030661574a615b586d9325ba7a7fa7dd`. Level-5 listening and native/manual acceptance are **PASS — owner-attested**; execution date, exact payload and environment were not supplied. No new release is authorized.
+**Integration — 2026-11-04:** owner-authorized [PR #60](https://github.com/skyRolly/Anabasis/pull/60) merged as `4c305a44ecd0e4a1edf109c6b4ab85af814d081a`; its tree equals approved head `6c71646febb2828be5e6aa8265911fd8b1b6fc50`. ADR-0051 remains **Accepted**. At that integration, `main` pinned JUCE **9.0.5** at `d60b7a78030661574a615b586d9325ba7a7fa7dd`. Level-5 listening and native/manual acceptance are **PASS — owner-attested**; execution date, exact payload and environment were not supplied. No new release is authorized.
 
 Source-bound automated evidence and the actual post-merge CI links are in the upgrade worklog.
 
