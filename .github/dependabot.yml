@@ -3,7 +3,7 @@
 # github-actions is the ONLY Dependabot-supported ecosystem in this repository,
 # and that is a finding about the tree rather than a default. None of the
 # ecosystems Dependabot supports covers what this project actually depends on:
-# JUCE 9.0.1 arrives through CMake FetchContent pinned to the release tag's
+# JUCE 9.0.7 arrives through CMake FetchContent pinned to the release tag's
 # IMMUTABLE commit SHA (ADR-0008 decision A5, moved by ADR-0028) and CMake is not
 # an ecosystem; the only C/C++ ecosystem is `vcpkg`, which bumps a
 # `builtin-baseline` SHA in a `vcpkg.json` this repository does not have. The

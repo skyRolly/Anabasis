@@ -2839,17 +2839,17 @@ jobs:
             exit 1
           fi
 
-      # A BARE `brew install ... || true` SWALLOWS A GENUINE FAILURE, so each tool
-      # is followed by the check that proves it is usable. ninja is preinstalled
-      # on this image, which is what makes `|| true` safe for it; ccache is not,
-      # and it is an OPTIMIZATION rather than a requirement -- so a brew hiccup
-      # publishes an empty launcher and the job builds slower, never differently.
+      # The Intel image can build Homebrew's optional cache dependencies from
+      # source for longer than this job's entire timeout. Use a working
+      # preinstalled cache or compile directly. Ninja is still required.
       - name: Install build tools
         run: |
-          brew install ninja || true
+          if ! command -v ninja >/dev/null; then
+            brew install ninja || true
+          fi
           ninja --version
           cmake --version | head -1
-          if brew install ccache && ccache --version; then
+          if command -v ccache >/dev/null && ccache --version; then
             echo "ANABASIS_COMPILER_LAUNCHER=ccache" >> "$GITHUB_ENV"
           else
             echo "::warning::ccache unavailable -- building without the compiler cache"
@@ -2861,6 +2861,7 @@ jobs:
       # (the `-arch` list is in ccache's hash) and a shared key would only make
       # them evict each other. See the universal job for why macOS is cached.
       - name: Restore the compiler cache
+        if: ${{ env.ANABASIS_COMPILER_LAUNCHER != '' }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ${{ github.workspace }}/.ccache

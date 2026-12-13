@@ -1,6 +1,6 @@
 # CI_CD.md
 
-**JUCE 9.0.6 candidate:** [proposed ADR-0053](../architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) awaits human Architecture Review and new native/Level-5 acceptance. Dated 9.0.5 results below apply only to 9.0.5.
+**JUCE 9.0.7 candidate:** implementation is owner-approved under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Compatibility and native/Level-5 acceptance remain separate; earlier results retain their original version scope.
 
 ## Linux shipping runner rollout correction (candidate, 2026-11-13)
 
@@ -109,12 +109,13 @@ future `release.yml` can reuse the whole matrix with identical gates — tag pus
 
 ## Build matrix
 
-The candidate pins JUCE **9.0.6** under proposed ADR-0053. The `linux` job runs
+The candidate pins JUCE **9.0.7** under ADR-0054. The `linux` job runs
 `python3 tests/juce_cache_tests.py` before its ordinary configure step; local stand-ins and a
 shallow Git fixture verify cache migration and FetchContent update behavior without network access.
 The existing self-test, pluginval (both modes ×3), platform, sanitizer and realtime gates
 continue to apply. Current candidate results and remaining manual validation are recorded in
-[PR #65](https://github.com/skyRolly/Anabasis/pull/65); the 9.0.4 worklog is historical.
+[the JUCE 9.0.7 worklog](../../worklogs/JUCE907_UPGRADE_REVIEW.md); the 9.0.4 worklog
+and [PR #65](https://github.com/skyRolly/Anabasis/pull/65) record earlier pins.
 
 | Job | Runner | Builds | pluginval |
 |---|---|---|---|
@@ -507,7 +508,7 @@ table, including the areas that were **already** equivalent, is in
 | **GCC 14 → 16, in `container: gcc:16`** (ADR-0034) | No apt source ships a *released* g++-16, so pinning 14 was choosing the version to fit the acquisition method. The image is the only package-managed route to a released 16. `dependency-profile: headless` comes with it — `build-essential` inside that container would un-pin the lane. |
 | **The LTO lane is two jobs** | `container:` is a per-job key, so one containerised arm and one bare arm cannot share a matrix. `linux-lto-tests` is GCC; `linux-lto-clang` is the Clang arm ADR-0033 added for INC-004. |
 | **ccache: `CCACHE_DIR`, `CCACHE_MAXSIZE`, `CCACHE_COMPILERCHECK=content`** | None of the three were set, so the cache ran on defaults: unbounded in practice, `mtime` compiler identity (which can serve an object built by a different compiler that shares a timestamp — defeating the pin), and a home-relative path that is wrong inside a container. |
-| **The macOS jobs are cached** | See the artifact-safety note above; it is also the run's critical path (18m43s, the longest job in the matrix). **Measured on the universal build, not assumed** (0.2.4): ccache 4.13.6 reports `Cacheable calls: 182 / 182 (100.0%)` — it declines none of the two-`-arch` compilations — and hits go 14.29% cold → 95.60% warm. Quote the phase, not the step total: the **compile phase** — the only part ccache acts on — falls **501s → 46–86s across two warm runs (415–455s, 83–91%)**. The step *total* says 261–398s (41–63%), a far wider spread, because it also carries an LTO link that drifted 130s → 187s → 284s between runs on a phase ccache never sees. |
+| **macOS cache support** | Native Intel uses a working preinstalled ccache or compiles directly when it is absent; it does not build optional cache dependencies during the job. See the artifact-safety note above; the universal job was also the run's critical path (18m43s, the longest job in the matrix). **Measured on the universal build, not assumed** (0.2.4): ccache 4.13.6 reports `Cacheable calls: 182 / 182 (100.0%)` — it declines none of the two-`-arch` compilations — and hits go 14.29% cold → 95.60% warm. Quote the phase, not the step total: the **compile phase** — the only part ccache acts on — falls **501s → 46–86s across two warm runs (415–455s, 83–91%)**. The step *total* says 261–398s (41–63%), a far wider spread, because it also carries an LTO link that drifted 130s → 187s → 284s between runs on a phase ccache never sees. |
 | **Sanitizers: six more sub-checks, `detect_leaks=1`, a 64 MB stack** | Measured, not transcribed — including the one sub-check deliberately left out and why (ADR-0034 §4). |
 | **The MSVC toolset is recorded, its ABI series asserted** | `windows-latest` floats and MSVC is auto-detected, so a shipped `.vst3` was built by a toolset no artifact named. A record plus one narrow assertion, not a pin — MSVC cannot be installed the way apt.llvm.org's Clang can. |
 | **`timeout-minutes` on every job** | Without it a hung job burns the 6-hour default. |
