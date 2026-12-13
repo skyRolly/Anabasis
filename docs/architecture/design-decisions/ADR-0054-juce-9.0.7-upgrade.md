@@ -4,6 +4,10 @@
 Review implementation scope on 2026-12-13 UTC. Merge, release, native-host
 acceptance and Level-5 listening remain separate and are not approved here.
 
+**Integration (2026-12-13 UTC):** [PR #67](https://github.com/skyRolly/Anabasis/pull/67) merged as `6fa6fd563165d3bde19ce984461dd15a2c19d519`;
+its tree matches the final reviewed head. See `worklogs/JUCE907_UPGRADE_REVIEW.md`
+for the integration evidence. This records the merge, not release or manual acceptance.
+
 ## Context and problem
 
 At this proposal, main selects JUCE 9.0.6 at `654bdbc7a9db0dae90849b44abe91f339e9f0768`.

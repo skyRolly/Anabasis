@@ -190,6 +190,6 @@ ordinary tool preparation; the record does not confer manual acceptance or platf
 The [JUCE 9.0.5 investigation](../worklogs/2026-11-04-juce-905-review.md) and
 `worklogs/juce905-review/` ledgers are supporting evidence for **Accepted ADR-0051**.
 The owner approved this ADR on 2026-11-04 (“approve ADR / dont merge PR”).
-Main pins 9.0.5 after PR #60; native/Level-5 acceptance is owner-attested, distinct from source-bound automated evidence.
+PR #60 integrated 9.0.5; native/Level-5 acceptance for that version is owner-attested, distinct from source-bound automated evidence.
 
-[ADR-0053](architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) is a Proposed developer decision for the JUCE upgrade. It does not supersede the Accepted pin decision without human Architecture Review.
+[ADR-0053](architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) retains its historical Proposed review status after PR #65 integrated 9.0.6. The current 9.0.7 pin was owner-approved for implementation under [ADR-0054](architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md) and integrated by [PR #67](https://github.com/skyRolly/Anabasis/pull/67); remaining compatibility and release acceptance are separate.

@@ -1,6 +1,6 @@
 # RELEASE_COMPATIBILITY_CHECKLIST.md
 
-**JUCE 9.0.7 candidate:** implementation is owner-approved under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Compatibility and native/Level-5 acceptance remain separate; earlier results retain their original version scope.
+**JUCE 9.0.7 integration:** [PR #67](https://github.com/skyRolly/Anabasis/pull/67) is merged on main under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Remaining compatibility, native/Level-5 and release acceptance remain separate; earlier results retain their original version scope.
 
 **JUCE 9.0.5 human acceptance: PASS — owner-attested**, recorded 2026-11-04
 (Asia/Shanghai). Level-5 listening and native/manual acceptance are complete for this upgrade;

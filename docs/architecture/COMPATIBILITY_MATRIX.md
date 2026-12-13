@@ -1,6 +1,6 @@
 # COMPATIBILITY_MATRIX.md
 
-**JUCE 9.0.7 candidate:** implementation is owner-approved under [ADR-0054](design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Compatibility and native/Level-5 acceptance remain separate; earlier results retain their original version scope.
+**JUCE 9.0.7 integration:** [PR #67](https://github.com/skyRolly/Anabasis/pull/67) is merged on main under [ADR-0054](design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Remaining compatibility, native/Level-5 and release acceptance remain separate; earlier results retain their original version scope.
 
 **JUCE 9.0.5 human acceptance: PASS — owner-attested**, recorded 2026-11-04
 (Asia/Shanghai). Level-5 listening and native/manual acceptance are complete for this upgrade;
@@ -121,7 +121,7 @@ depth for the audition. Results, when they exist, belong in this table with per-
 
 | Dependency | Pin | Status | Evidence |
 |---|---|---|---|
-| JUCE | **9.0.7** — immutable commit `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a` (FetchContent + `GIT_SHALLOW`) | **Owner-approved implementation; validation and merge/release approval pending** | `CMakeLists.txt`; ADR-0054 |
+| JUCE | **9.0.7** — immutable commit `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a` (FetchContent + `GIT_SHALLOW`) | **Integrated; remaining compatibility, native/Level-5 and release acceptance pending** | `CMakeLists.txt`; ADR-0054 |
 | C++ standard | **C++23** baseline; the cache seam and the separate canary were removed by ADR-0030 | **Verified** | `CMakeLists.txt` (`CMAKE_CXX_STANDARD 23`); ADR-0030 |
 | pluginval | Exact ordinary release/content lock, verified archive and full extracted tree | **Verified** | `scripts/pluginval-release.json`; `scripts/acquire-pluginval.py`; independent source-built KI-028 provenance in `DEPENDENCY_POLICY.md` |
 

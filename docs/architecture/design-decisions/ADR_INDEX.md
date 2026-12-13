@@ -65,7 +65,7 @@ Status values: Proposed · Accepted · Deprecated · Superseded.
 | [ADR-0051](ADR-0051-juce-905-upgrade.md) | JUCE 9.0.4 → 9.0.5 immutable pin, cache migration and compatibility validation | **Accepted — owner approval 2026-11-04; integrated on main by PR #60** | New 9.0.5 Level-5/native/manual **PASS — owner-attested** recorded 2026-11-04; missing payload/environment fields and metadata/ordering evidence: `worklogs/2026-11-04-juce-905-review.md` |
 | [ADR-0052](ADR-0052-linux-shipping-ci-environment.md) | Preserve the Linux shipping ABI across the Ubuntu runner rollout | **Accepted — explicit owner approval 2026-11-13; Architecture Review Gate cleared** | Verified original passing/failing ABI logs and corrected workflow pass; final documentation-head CI pending |
 | [ADR-0053](ADR-0053-juce-9.0.6-upgrade.md) | JUCE 9.0.5 → 9.0.6 pin and compatibility review | **Proposed — human Architecture Review pending** | Automated, native host and Level-5 evidence remain separate |
-| [ADR-0054](ADR-0054-juce-9.0.7-upgrade.md) | JUCE 9.0.7 immutable pin and compatibility review | **Owner-approved implementation scope** | Compatibility, native/Level-5 and merge/release acceptance remain open. |
+| [ADR-0054](ADR-0054-juce-9.0.7-upgrade.md) | JUCE 9.0.7 immutable pin and compatibility review | **Accepted for implementation — integrated on main by PR #67** | Remaining compatibility, native/Level-5 and release acceptance remain open. |
 
 ADR-0028 is the **first entry in `DEPENDENCY_POLICY.md`'s compliance log**, which had stood empty
 with the note "no dependency bump has occurred". Its rule-2 cell is deliberately half-empty: the

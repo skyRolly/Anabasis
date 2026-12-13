@@ -1,6 +1,6 @@
 # CI_CD.md
 
-**JUCE 9.0.7 candidate:** implementation is owner-approved under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Compatibility and native/Level-5 acceptance remain separate; earlier results retain their original version scope.
+**JUCE 9.0.7 integration:** [PR #67](https://github.com/skyRolly/Anabasis/pull/67) is merged on main under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Remaining compatibility, native/Level-5 and release acceptance remain separate; earlier results retain their original version scope.
 
 ## Linux shipping runner rollout correction (candidate, 2026-11-13)
 
@@ -109,7 +109,7 @@ future `release.yml` can reuse the whole matrix with identical gates — tag pus
 
 ## Build matrix
 
-The candidate pins JUCE **9.0.7** under ADR-0054. The `linux` job runs
+Main pins JUCE **9.0.7** under ADR-0054 (PR #67). The `linux` job runs
 `python3 tests/juce_cache_tests.py` before its ordinary configure step; local stand-ins and a
 shallow Git fixture verify cache migration and FetchContent update behavior without network access.
 The existing self-test, pluginval (both modes ×3), platform, sanitizer and realtime gates

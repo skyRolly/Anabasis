@@ -1,8 +1,8 @@
 # HANDOVER.md
 
-**JUCE 9.0.7 candidate:** the owner approved implementation under [ADR-0054](architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Native/Level-5 validation and merge/release approval remain separate. Historical ADR-0053 retains its recorded status.
+**JUCE 9.0.7 integration — 2026-12-13 UTC:** [PR #67](https://github.com/skyRolly/Anabasis/pull/67) merged as `6fa6fd563165d3bde19ce984461dd15a2c19d519` under [ADR-0054](architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Final reviewed-head CI passed; merged-main CI is tracked separately in the [upgrade review](../worklogs/JUCE907_UPGRADE_REVIEW.md). Native/Level-5, remaining attribution and release acceptance remain open. Historical ADR-0053 retains its recorded status.
 
-JUCE 9.0.5 is integrated on main by PR #60 (`4c305a44ecd0e4a1edf109c6b4ab85af814d081a`) under owner-Accepted ADR-0051.
+JUCE 9.0.5 was integrated by PR #60 (`4c305a44ecd0e4a1edf109c6b4ab85af814d081a`) under owner-Accepted ADR-0051.
 Product version and existing release assets are unchanged. The [upgrade worklog](../worklogs/2026-11-04-juce-905-review.md)
 records source-bound automated evidence and the new **PASS — owner-attested** Level-5/native/manual
 acceptance for 9.0.5 (recorded 2026-11-04 Asia/Shanghai). Exact tested payload/environment fields
@@ -1555,7 +1555,7 @@ plus `workflow_dispatch`).
 
 | Dependency | Pin | Version-lock reason |
 |---|---|---|
-| **JUCE** | **9.0.6** — immutable commit `654bdbc7a9db0dae90849b44abe91f339e9f0768` (proposed ADR-0053) | Candidate only; Architecture Review, platform validation and Level-5 acceptance are pending. Historical 9.0.5 evidence does not approve this version. |
+| **JUCE** | **9.0.7** — immutable commit `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a` (ADR-0054, PR #67) | Integrated; remaining compatibility, native/Level-5 and release acceptance pending. Historical 9.0.5 evidence does not approve this version. |
 | **C++ standard** | **C++23**, hard-set in CMake; separate canary retired | ADR-0030 supersedes the original C++20/canary baseline. Library features retain the feature-test/first-party-abstraction rule. |
 | **pluginval** | Exact ordinary release and content lock in `scripts/pluginval-release.json` | Both wrappers use the shared standard-library preparer with archive/full-tree verification and same-invocation digest liveness. Upgrade/recovery and distinct source-built KI-028 provenance: `DEPENDENCY_POLICY.md`, `TESTING.md`. |
 | Linux system libs | distro (`scripts/setup-linux.sh`) | ALSA/JACK/X11/FreeType/GTK/mesa/**EGL**/xvfb for headless build + validation. |
