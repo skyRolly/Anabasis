@@ -1,6 +1,6 @@
 # TESTING.md
 
-**JUCE 9.0.7 candidate:** implementation is owner-approved under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Compatibility and native/Level-5 acceptance remain separate; earlier results retain their original version scope.
+**JUCE 9.0.7 integration:** [PR #67](https://github.com/skyRolly/Anabasis/pull/67) is merged on main under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Remaining compatibility, native/Level-5 and release acceptance remain separate; earlier results retain their original version scope.
 
 Linux shipping CI: [Accepted ADR-0052](../architecture/design-decisions/ADR-0052-linux-shipping-ci-environment.md) restores the previously passing Ubuntu 24.04 runner family for `linux`. Both stripped shipping formats must pass the unchanged ABI checker; both self-test suites, reproduction/probe gates, pluginval in both modes ×3, staging and warning gates must execute normally. The other Linux jobs retain their existing runner labels. The initial corrected workflow passed these gates; the final documentation head requires its own CI.
 

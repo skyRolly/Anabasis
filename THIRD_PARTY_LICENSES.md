@@ -19,13 +19,14 @@ sibling's — a result, not an assumption. ADR-0047 restored the shared JUCE 9.0
 JUCE 9.0.5** with the independently approved read-only Anamorph reference. Anabasis explicitly disables the newly enabled MP3, Opus and
 WebP codecs on every plugin/test/tool consumer, preserving its previous compiled component set.
 
-**9.0.7 candidate:** the source SPDX package tuples are unchanged after
+**Integrated 9.0.7 (PR #67):** the source SPDX package tuples are unchanged after
 normalizing JUCE's version, and the VST3 SDK tree is unchanged from 9.0.6.
-The Ogg licence copyright line changed upstream. Compiled-object and platform
-attribution checks for 9.0.7 remain required under ADR-0054.
+The Ogg licence copyright line changed upstream. Representative Linux production-object
+and disabled-codec checks passed (PR #67); remaining platform attribution checks
+for 9.0.7 are required under ADR-0054.
 
-**9.0.6 historical candidate:** the SPDX inventory changes the bundled AAX SDK version from 2.9 to
-2.10; compiled-component and licence re-verification for this candidate remain required.
+**Historical 9.0.6 integration:** the SPDX inventory changes the bundled AAX SDK version from 2.9 to
+2.10; the earlier compiled-component and licence re-verification boundary remains recorded in ADR-0053.
 
 ## How this inventory was produced
 
@@ -37,7 +38,7 @@ assets of its own (`src/` contains no `BinaryData` and registers no custom `Type
 
 The original inventory was verified against its then-pinned tree and a local Release build
 (2026-08-05), not from memory; the 9.0.5 re-verification is recorded below. The 9.0.6
-historical candidate required the per-object re-verification above; the 9.0.7 candidate requires a new one:
+historical pin had its own verification scope; the integrated 9.0.7 pin requires remaining platform re-verification:
 
 | Question | How it was answered |
 |---|---|
@@ -50,7 +51,7 @@ To re-verify after a JUCE bump, repeat exactly that: read the new `LICENSE.md` a
 the symbol probes against a fresh Release build's object files. See
 [`docs/policies/DEPENDENCY_POLICY.md`](docs/policies/DEPENDENCY_POLICY.md).
 
-Pinned candidate: **JUCE 9.0.7**, commit `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a`. Paths below
+Current main pin: **JUCE 9.0.7**, commit `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a`. Paths below
 are relative to that checkout (`build/_deps/juce-src/` in a local build) unless stated otherwise.
 
 **9.0.4 re-verification (ADR-0047):** the SPDX inventory adds Opus/libwebp, which are excluded

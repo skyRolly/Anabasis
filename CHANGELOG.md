@@ -49,6 +49,11 @@ read as data, so the sample heading immediately below is not mistaken for struct
 
 ### Changed
 
+- **Upgrade JUCE from 9.0.5 to 9.0.7**, including upstream audio-buffer, VST3 state,
+  Windows DPI and AU state-restoration changes. Plugin identity, parameter IDs,
+  serialization and reported latency are unchanged; no state migration is required.
+  Evidence: PR #65, PR #67; ADR-0053 and ADR-0054.
+  [Verified — dependency/source; native-host and Level-5 acceptance remain pending]
 - **Upgrade JUCE from 9.0.4 to 9.0.5**, including upstream Windows VST3 scaling, native-window
   lifecycle and parser hardening changes. Existing default CMake caches must reset both JUCE fields.
   Evidence: [PR #60](https://github.com/skyRolly/Anabasis/pull/60); ADR-0051.

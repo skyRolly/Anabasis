@@ -112,3 +112,7 @@ or tests. The Intel job now uses a working preinstalled ccache or compiles
 directly, matching its existing optional-cache contract; its native architecture
 assertion, build, tests, pluginval gates and timeout remain unchanged. A retry
 of the earlier head is historical evidence, not validation of this correction.
+
+## Integration — 2026-12-13 UTC
+
+[PR #67](https://github.com/skyRolly/Anabasis/pull/67) merged into `main` as `6fa6fd563165d3bde19ce984461dd15a2c19d519` at 21:28:23 UTC. The merge tree equals the final reviewed head `8e4638d319a07fffcff079351b472f0be9aa9424`. The final-head [push Build & Validate](https://github.com/skyRolly/Anabasis/actions/runs/49156387495) and all four PR workflows succeeded. The [merged-main Build & Validate](https://github.com/skyRolly/Anabasis/actions/runs/49166231770), [CodeQL](https://github.com/skyRolly/Anabasis/actions/runs/49166231829) and [MSVC analysis](https://github.com/skyRolly/Anabasis/actions/runs/49166231827) are separate runs; their conclusions are not asserted here. Anamorph independently integrated the same upstream pin in PR #271. The finite Linux comparisons and representative Linux object audit retain their stated scope. Named-host compatibility, remaining platform attribution, Level-5 and release approval remain separate. No product version, tag or release asset is changed by this documentation reconciliation.

@@ -41,8 +41,8 @@ headless Linux machine, no IDE.
 - **Frozen plugin identity:** **`RTec` / `Anbs` / `tech.rolly.anabasis`**, written into
   `CMakeLists.txt` as ADR-0008 specifies. The accepted JUCE 9.0.5 pin is recorded in
   ADR-0051; 9.0.6 was integrated under ADR-0053 with its outstanding review recorded there.
-  This candidate selects 9.0.7 under ADR-0054; the owner approved implementation, while
-  validation and merge/release acceptance remain separate.
+  Main pins 9.0.7 under ADR-0054 following [PR #67](https://github.com/skyRolly/Anabasis/pull/67); remaining
+  compatibility, native/Level-5 and release acceptance remain separate.
 - **Still open** — the JUCE licence tier (OQ-002, blocks distribution not development) and
   **the remaining entries in
   [`docs/OPEN_QUESTIONS.md`](docs/OPEN_QUESTIONS.md)** — which is the list of record, so this
@@ -73,7 +73,7 @@ headless Linux machine, no IDE.
 - **CMake ≥ 3.22**, a **C++23** compiler (GCC 13+, Clang 17+, MSVC 19.35+, AppleClang 15+ — ADR-0030), **Ninja** (recommended).
 - **JUCE 9.0.7**, fetched automatically by CMake `FetchContent` and pinned to that tag's
   **immutable commit SHA** `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a` (ADR-0054).
-  The corresponding Anamorph candidate selects the same commit. Existing 9.0.0/9.0.1/9.0.4/9.0.5/9.0.6 build caches are
+  Anamorph main independently pins the same commit after PR #271. Existing 9.0.0/9.0.1/9.0.4/9.0.5/9.0.6 build caches are
   rejected with a reset command; clear both fields before rebuilding:
   `cmake -S . -B build -UANABASIS_JUCE_TAG -UANABASIS_JUCE_VERSION`.
   `docs/policies/DEPENDENCY_POLICY.md` carries the version-lock reasoning, the record of the
@@ -114,7 +114,7 @@ To build without network (JUCE already on disk):
 
 ## Documentation
 
-The 9.0.7 candidate is recorded in [ADR-0054](docs/architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md); native/Level-5 acceptance remains pending.
+The integrated 9.0.7 pin is recorded in [ADR-0054](docs/architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md); native/Level-5 acceptance remains pending.
 
 Developer decision record: [Accepted ADR-0052](docs/architecture/design-decisions/ADR-0052-linux-shipping-ci-environment.md) documents the measured Linux CI environment correction and owner approval.
 
@@ -182,7 +182,7 @@ The full technical documentation lives in **[`docs/`](docs/)**:
 The documentation falls into **four classes**, kept deliberately separate — Developer, User
 (`docs/user/`), Internal/testing, Legal. `worklogs/` sits outside all four: session-local
 investigation records that are never cited as policy. See `docs/SOURCE_OF_TRUTH.md`.
-[ADR-0054](docs/architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md) records the owner-approved implementation scope; merge and release approval remain separate.
+[ADR-0054](docs/architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md) records the owner-approved implementation scope and integration; release approval remains separate.
 
 ## Validation gate
 

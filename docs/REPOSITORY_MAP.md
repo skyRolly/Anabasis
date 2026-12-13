@@ -2,7 +2,7 @@
 
 Developer decision record: [Accepted ADR-0052](architecture/design-decisions/ADR-0052-linux-shipping-ci-environment.md) covers the shipping Linux runner selection; supporting measurements are in [the rollout worklog](../worklogs/2026-11-13-linux-ci-abi-rollout.md).
 
-The 9.0.7 candidate and its remaining validation are recorded in
+The integrated 9.0.7 pin (PR #67) and its remaining validation are recorded in
 [ADR-0054](architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md).
 
 Directory and file map with per-component responsibilities. Entries marked **[P*n*]** are
@@ -10,7 +10,7 @@ scaffolded but not yet populated — they land in the phase named
 (`docs/DEVELOPMENT_BRIEF.md` §11).
 
 `docs/architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md` records the
-Proposed JUCE upgrade; human Architecture Review and acceptance remain pending.
+historical Proposed JUCE 9.0.6 upgrade; its recorded review and acceptance boundary is unchanged.
 
 ## Top level
 

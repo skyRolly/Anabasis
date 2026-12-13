@@ -1,6 +1,6 @@
 # DEPENDENCY_POLICY.md
 
-**Candidate 9.0.7:** this branch selects `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a`. The owner approved implementation on 2026-12-13 UTC under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Validation and native/Level-5 acceptance remain separate; merge and release are not authorized.
+**JUCE 9.0.7 integration — 2026-12-13 UTC:** [PR #67](https://github.com/skyRolly/Anabasis/pull/67) merged as `6fa6fd563165d3bde19ce984461dd15a2c19d519`, pinning `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a` under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). The owner approved implementation; remaining compatibility, native/Level-5 and release acceptance remain separate.
 
 **Historical 9.0.6 integration:** the previous main pinned `654bdbc7a9db0dae90849b44abe91f339e9f0768`; [ADR-0053](../architecture/design-decisions/ADR-0053-juce-9.0.6-upgrade.md) retains its recorded review status and native/Level-5 boundary. Historical 9.0.5 approvals apply only to that version.
 
@@ -141,7 +141,7 @@ copy provenance and alternatives are in `worklogs/2026-10-28-pluginval-acquisiti
   family rule stands for the next bump.
   **9.0.5 family pin (ADR-0051):** both products integrated `d60b7a7…`, Anamorph
   under ADR-0071. Anabasis integrated 9.0.6 under ADR-0053, whose historical review status remains recorded there.
-  The current 9.0.7 candidate uses the same commit as the Anamorph candidate; compare refs before asserting integration.
+  Both projects now pin the same 9.0.7 commit on main (Anabasis PR #67 and Anamorph PR #271); their acceptance evidence remains independent.
   The previous paragraphs describe dated dependency history.
 - **C++23 is the baseline since ADR-0030 (0.2.0), and modules are still not used** — they remain a
   build-system liability in plugin projects, which is the half of ADR-0008 decision B5 that ADR-0030

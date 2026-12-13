@@ -1,10 +1,10 @@
-**9.0.7 candidate:** default pin `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a`; implementation was owner-approved under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md). Validation, native acceptance and merge/release approval remain separate. Reset both cached JUCE fields when upgrading.
+**JUCE 9.0.7 integration:** main pins `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a` under [ADR-0054](../architecture/design-decisions/ADR-0054-juce-9.0.7-upgrade.md) ([PR #67](https://github.com/skyRolly/Anabasis/pull/67)). Remaining validation, native acceptance and release approval remain separate. Reset both cached JUCE fields when upgrading.
 
 # BUILD.md
 
 The shipping Linux CI workflow uses `ubuntu-24.04` with the existing pinned Clang/lld, preserving the measured ABI ceilings (GLIBC 2.38, GLIBCXX 3.4.31, CXXABI 1.3.9). See [Accepted ADR-0052](../architecture/design-decisions/ADR-0052-linux-shipping-ci-environment.md) for the measured rollout failure and owner Architecture Review approval. Local builds and nonshipping CI runner labels are unchanged.
 
-JUCE 9.0.5 is under [Accepted ADR-0051](../architecture/design-decisions/ADR-0051-juce-905-upgrade.md).
+The historical JUCE 9.0.5 pin is under [Accepted ADR-0051](../architecture/design-decisions/ADR-0051-juce-905-upgrade.md).
 The prior 9.0.5 pin was approved for that version. The [review packet](../../worklogs/2026-11-04-juce-905-review.md)
 records acquisition, comparisons and remaining validation; owner approval is recorded in the ADR.
 
@@ -43,10 +43,10 @@ How to configure and build Anabasis. Headless, command-line only (CMake + JUCE; 
   this — any g++ that supports C++23 will do; the pin is about what CI's compatibility claim means.
 - **JUCE 9.0.7** is fetched automatically (CMake `FetchContent`, pinned to that tag's **immutable
   commit SHA** `ae9ad0d7bc5f7a96d11c69b23c1560132aadb99a`) — or pointed at a local checkout.
-  **ADR-0047** upgrades this repository from 9.0.1 and restores the same pin as Anamorph. See
+  **ADR-0047** restored the shared 9.0.4 pin; ADR-0054 records the current shared 9.0.7 pin. See
   `docs/policies/DEPENDENCY_POLICY.md` for the version-lock reasoning.
   `set(... CACHE ...)` never overwrites an existing pin. Configuration now refuses either
-  cached field from the previous 9.0.0/9.0.1/9.0.4/9.0.5 defaults before fetching. Delete the build directory,
+  cached field from the previous 9.0.0/9.0.1/9.0.4/9.0.5/9.0.6 defaults before fetching. Delete the build directory,
   or reset **both** fields and rebuild:
   `cmake -S . -B build -UANABASIS_JUCE_TAG -UANABASIS_JUCE_VERSION`.
   Custom revisions remain supported; `ANABASIS_JUCE_PATH` bypasses the stale-cache guard for
